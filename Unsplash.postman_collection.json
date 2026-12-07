@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "CPIT-405 Lab 7 - Abdulaziz Bukhari - 2338742",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Search photos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Client-ID {{access_key}}"
+          }
+        ],
+        "url": "https://api.unsplash.com/search/photos?query=mountains"
+      }
+    }
+  ]
+}
