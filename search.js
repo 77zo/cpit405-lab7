@@ -1,10 +1,11 @@
+const searchEndpoint = 'https://cpit405-lab7-search.77zo-cpit405.workers.dev/search';
 const form = document.querySelector('form');
 const statusLine = document.querySelector('[role=status]');
-function xhr(url, headers) {
+function xhr(url) {
   return new Promise((resolve,reject) => {
     const request = new XMLHttpRequest();
     request.open('GET',url);
-    request.setRequestHeader('Authorization', headers.Authorization);
+
     request.responseType = 'json';
     request.onload = () => request.status === 200 ? resolve(request.response) : reject(Error('HTTP ' + request.status));
     request.onerror = () => reject(Error('Network error'));
@@ -15,8 +16,8 @@ function check(response) {
   if (!response.ok) throw Error('HTTP ' + response.status);
   return response.json();
 }
-function withPromises(url, headers) { return fetch(url,{headers}).then(check); }
-async function withAwait(url, headers) { const response = await fetch(url,{headers}); return await check(response); }
+function withPromises(url) { return fetch(url).then(check); }
+async function withAwait(url) { const response = await fetch(url); return await check(response); }
 const methods = [xhr, withPromises, withAwait];
 form.onsubmit = async event => {
   event.preventDefault();
@@ -26,10 +27,10 @@ form.onsubmit = async event => {
   gallery.replaceChildren();
   statusLine.textContent = 'Searching…';
   try {
-    const url = new URL('https://api.unsplash.com/search/photos');
+    const url = new URL(searchEndpoint, location.href);
     url.searchParams.set('query', document.querySelector('#query').value.trim());
-    const headers = {Authorization: 'Client-ID ' + document.querySelector('#key').value.trim()};
-    const data = await methods[document.querySelector('#method').selectedIndex](url, headers);
+
+    const data = await methods[document.querySelector('#method').selectedIndex](url);
     for (const photo of data.results) {
       const figure = document.createElement('figure');
       const img = document.createElement('img');

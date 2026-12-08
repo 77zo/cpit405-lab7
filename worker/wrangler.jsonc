@@ -1,0 +1,6 @@
+{
+  "name": "cpit405-lab7-search",
+  "main": "search.mjs",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true
+}
